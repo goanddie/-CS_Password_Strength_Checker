@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard - Password Strength Analyzer & Security Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <div>
+                    <h1>CyberGuard</h1>
+                    <p class="subtitle">Password Strength Analyzer & Generator</p>
+                </div>
+            </div>
+            <div class="badge">Cyber Security Awareness Tool</div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Left Column: Analyzer -->
+            <section class="card analyzer-card">
+                <h2><i class="fa-solid fa-magnifying-glass font-icon"></i> Password Analyzer</h2>
+                <p class="section-desc">Test your password against modern security standards and brute-force estimate models.</p>
+
+                <div class="input-group">
+                    <label for="passwordInput">Enter Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="passwordInput" placeholder="Type a password to test..." autocomplete="off">
+                        <button type="button" id="togglePasswordVisibility" title="Toggle Visibility">
+                            <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Strength Meter -->
+                <div class="strength-meter-container">
+                    <div class="strength-header">
+                        <span>Strength Rating:</span>
+                        <span id="strengthText" class="strength-status default">Enter Password</span>
+                    </div>
+                    <div class="meter-bar">
+                        <div id="meterFill" class="meter-fill width-0"></div>
+                    </div>
+                </div>
+
+                <!-- Metrics Dashboard -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <i class="fa-solid fa-calculator metric-icon"></i>
+                        <div class="metric-info">
+                            <span class="metric-label">Entropy Score</span>
+                            <span id="entropyValue" class="metric-val">0 bits</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <i class="fa-solid fa-clock metric-icon"></i>
+                        <div class="metric-info">
+                            <span class="metric-label">Estimated Crack Time</span>
+                            <span id="crackTimeValue" class="metric-val">Instant</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <i class="fa-solid fa-lock metric-icon"></i>
+                        <div class="metric-info">
+                            <span class="metric-label">SHA-256 Hash Preview</span>
+                            <span id="hashValue" class="metric-val hash-text">e3b0c44298fc1c149...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirements Checklist -->
+                <div class="checklist">
+                    <h3>Security Requirements Checklist</h3>
+                    <ul>
+                        <li id="reqLength"><i class="fa-solid fa-circle-xmark"></i> At least 12 characters long</li>
+                        <li id="reqUpper"><i class="fa-solid fa-circle-xmark"></i> Contains uppercase letters (A-Z)</li>
+                        <li id="reqLower"><i class="fa-solid fa-circle-xmark"></i> Contains lowercase letters (a-z)</li>
+                        <li id="reqNum"><i class="fa-solid fa-circle-xmark"></i> Contains numbers (0-9)</li>
+                        <li id="reqSpec"><i class="fa-solid fa-circle-xmark"></i> Contains special symbols (!@#$%^&*)</li>
+                        <li id="reqPattern"><i class="fa-solid fa-circle-xmark"></i> Free from common patterns / dictionary words</li>
+                    </ul>
+                </div>
+
+                <!-- Actionable Suggestions -->
+                <div class="suggestions-box" id="suggestionsBox">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Security Tips</h3>
+                    <ul id="suggestionsList">
+                        <li>Start typing a password above to view personalized security recommendations.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Right Column: Generator -->
+            <section class="card generator-card">
+                <h2><i class="fa-solid fa-key font-icon"></i> Strong Password Generator</h2>
+                <p class="section-desc">Generate cryptographically secure passwords tailored to your requirements.</p>
+
+                <div class="generated-output-box">
+                    <span id="generatedPassword" class="generated-text">Click Generate below</span>
+                    <button type="button" id="copyBtn" class="btn btn-secondary" title="Copy to Clipboard">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                </div>
+
+                <div class="generator-controls">
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label for="lengthSlider">Password Length:</label>
+                            <span id="lengthDisplay" class="length-badge">16</span>
+                        </div>
+                        <input type="range" id="lengthSlider" min="8" max="64" value="16">
+                    </div>
+
+                    <div class="options-grid">
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="incUpper" checked>
+                            <span>Include Uppercase (A-Z)</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="incLower" checked>
+                            <span>Include Lowercase (a-z)</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="incNumbers" checked>
+                            <span>Include Numbers (0-9)</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="incSymbols" checked>
+                            <span>Include Symbols (!@#$%)</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="excAmbiguous">
+                            <span>Exclude Ambiguous (l, 1, I, O, 0)</span>
+                        </label>
+                    </div>
+
+                    <button type="button" id="generateBtn" class="btn btn-primary btn-full">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Secure Password
+                    </button>
+                    <button type="button" id="useGeneratedBtn" class="btn btn-outline btn-full">
+                        <i class="fa-solid fa-arrow-left"></i> Analyze Generated Password
+                    </button>
+                </div>
+
+                <!-- Educational Security Card -->
+                <div class="edu-card">
+                    <h3><i class="fa-solid fa-user-shield"></i> Why Password Security Matters</h3>
+                    <p>Over 80% of data breaches involve weak or stolen passwords. Using unique passwords with 16+ characters and high entropy protects against automated dictionary and brute-force attacks.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Cyber Security Final Project Assignment &bull; Developed for Educational Awareness</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
